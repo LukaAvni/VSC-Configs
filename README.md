@@ -33,19 +33,39 @@ These are obviously just my preferences, so tweak them to your own tastes.
 
 ### Terminal Add-On
 
-Separate from VS Code, but these terminal customizations are clean in my opinion:
+Separate from VS Code, these terminal customizations use Starship and are clean in my opinion:
 
-Mac: add the following to ~/.zshrc file
+#### Starship
+
+This is the `~/.config/starship.toml` config I use. Make sure to `brew install starship`:
+
+```toml
+add_newline = false
+format = "$directory$git_branch $character"
+
+[directory]
+format = "[$path]($style)"
+style = "blue"
+truncation_length = 1
+truncate_to_repo = false
+
+[git_branch]
+format = '[ \($branch\)]($style)'
+style = "yellow"
+
+[character]
+success_symbol = "[%](green)"
+error_symbol = "[%](red)"
+```
+
+#### Run Command Files
+
+Mac: configs to add to `~/.zshrc`
 ```zsh
 # Terminal Customization
 
-## Git Branch + Current Line Aesthetic
-autoload -Uz vcs_info add-zsh-hook
-add-zsh-hook precmd vcs_info
-zstyle ':vcs_info:git:*' formats ' (%b)'
-zstyle ':vcs_info:git:*' actionformats ' (%b|%a)'
-setopt PROMPT_SUBST
-PROMPT='%F{blue}%1~%f%F{yellow}${vcs_info_msg_0_}%f %(?.%F{green}.%F{red})%#%f '
+## Prompt (starship)
+eval "$(starship init zsh)"
 
 ## Colored folders in ls
 export CLICOLOR=1
@@ -53,6 +73,28 @@ export CLICOLOR=1
 ## Case-insensitive tab completion
 autoload -Uz compinit && compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+
+# Alias
+
+## Practical
+alias ll="ls -la"
+alias gs="git status"
+```
+
+Windows: Use WSL, then configs to add to `~/.bashrc`
+
+```bash
+# Terminal Customization
+
+## Prompt (starship)
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+eval "$(starship init bash)"
+
+## Colored folders in ls
+alias ls='ls --color=auto'
+
+## Case-insensitive tab completion
+bind 'set completion-ignore-case on'
 
 # Alias
 
